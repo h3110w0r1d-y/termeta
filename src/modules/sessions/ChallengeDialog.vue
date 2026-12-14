@@ -20,6 +20,51 @@ const current = computed(() => sessions.challenges[0]);
 const targetTitle = computed(
   () => sessions.titles[current.value?.sessionId ?? ""],
 );
+const authKind = computed(() =>
+  current.value?.type === "authChallenge" ? current.value.kind : undefined,
+);
+const authTitle = computed(() => {
+  switch (authKind.value) {
+    case "password":
+    case "passwordRetry":
+      return t("terminal.auth.passwordTitle");
+    case "privateKeyPassphrase":
+    case "privateKeyPassphraseRetry":
+      return t("terminal.auth.privateKeyPassphraseTitle");
+    default:
+      return current.value?.type === "authChallenge"
+        ? current.value.name || t("terminal.auth.title")
+        : "";
+  }
+});
+const authInstructions = computed(() => {
+  switch (authKind.value) {
+    case "password":
+      return t("terminal.auth.passwordHint");
+    case "passwordRetry":
+      return t("terminal.auth.passwordRetryHint");
+    case "privateKeyPassphrase":
+      return t("terminal.auth.privateKeyPassphraseHint");
+    case "privateKeyPassphraseRetry":
+      return t("terminal.auth.privateKeyPassphraseRetryHint");
+    default:
+      return current.value?.type === "authChallenge"
+        ? current.value.instructions
+        : "";
+  }
+});
+function authPromptLabel(text: string) {
+  switch (authKind.value) {
+    case "password":
+    case "passwordRetry":
+      return t("terminal.auth.passwordLabel");
+    case "privateKeyPassphrase":
+    case "privateKeyPassphraseRetry":
+      return t("terminal.auth.privateKeyPassphraseLabel");
+    default:
+      return text;
+  }
+}
 const answers = ref<string[]>([]),
   authForm = ref<FormInst>(),
   busy = ref(false),
@@ -100,7 +145,7 @@ async function auth(cancel = false) {
       current?.type === 'hostKeyChallenge'
         ? t('knownHosts.verifyTitle')
         : current?.type === 'authChallenge'
-          ? current.name || t('terminal.auth.title')
+          ? authTitle
           : ''
     "
   >
@@ -131,9 +176,9 @@ async function auth(cancel = false) {
       class="form-grid"
       @submit.prevent="auth()"
     >
-      <p class="span-2">{{ current.instructions }}</p>
+      <p class="span-2">{{ authInstructions }}</p>
       <NFormItem
-        :label="prompt.text"
+        :label="authPromptLabel(prompt.text)"
         :path="String(index)"
         v-for="(prompt, index) in current.prompts"
         :key="index"
