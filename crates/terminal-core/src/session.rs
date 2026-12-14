@@ -276,6 +276,7 @@ impl ChallengeBroker {
         name: String,
         instructions: String,
         prompts: Vec<AuthPrompt>,
+        kind: Option<AuthChallengeKind>,
     ) -> Result<Vec<Zeroizing<String>>> {
         validate_auth_challenge(&name, &instructions, &prompts)?;
         self.events.state(SessionState::AwaitingAuth)?;
@@ -286,6 +287,7 @@ impl ChallengeBroker {
                     name,
                     instructions,
                     prompts,
+                    kind,
                     expires_at,
                 }
             })
