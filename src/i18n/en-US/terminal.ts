@@ -21,6 +21,15 @@ export default {
   "terminal.snapshot.header":
     "\r\n[Full-screen snapshot before disconnect]\r\n",
   "terminal.auth.title": "SSH authentication",
+  "terminal.auth.passwordTitle": "SSH password",
+  "terminal.auth.passwordHint": "The password is used only for this connection and is not saved automatically.",
+  "terminal.auth.passwordRetryHint": "The previous password was rejected. Please enter it again.",
+  "terminal.auth.passwordLabel": "Password",
+  "terminal.auth.privateKeyPassphraseTitle": "Private key passphrase",
+  "terminal.auth.privateKeyPassphraseHint": "Enter the passphrase to decrypt the selected private key. It is used only for this connection.",
+  "terminal.auth.privateKeyPassphraseRetryHint": "The private key could not be decrypted. Check the passphrase and file format.",
+  "terminal.auth.privateKeyPassphraseLabel": "Private key passphrase",
+  "terminal.auth.timeout": "Authentication timed out.",
   "terminal.snapshot.truncated": "[Full-screen snapshot truncated at 1 MiB]",
   "terminal.errors.unsentInput":
     "{error}; unsent input will not be retried automatically.",
