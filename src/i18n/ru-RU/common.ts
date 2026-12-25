@@ -23,10 +23,13 @@ export default {
   "common.connection.local": "Локальное подключение",
   "common.connection.serial": "Последовательный порт",
   "common.connection.telnetUnencrypted": "Telnet · без шифрования",
-  "common.errors.operationFailed": "Не удалось выполнить действие. Повторите попытку.",
-  "common.errors.nativeMenuUpdate": "Не удалось изменить язык системного меню. Повторите попытку.",
+  "common.errors.operationFailed":
+    "Не удалось выполнить действие. Повторите попытку.",
+  "common.errors.nativeMenuUpdate":
+    "Не удалось изменить язык системного меню. Повторите попытку.",
   "common.validation.required": "Введите значение: {label}.",
-  "common.validation.integerRange": "{label}: укажите целое число от {min} до {max}.",
+  "common.validation.integerRange":
+    "{label}: укажите целое число от {min} до {max}.",
   "common.options.globalDefault": "Использовать глобальное значение",
   "common.fields.name": "Название",
   "common.fields.username": "Имя пользователя",

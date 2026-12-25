@@ -344,8 +344,7 @@ export function errorMessage(error: unknown): string {
       value.code === "CONNECT_FAILED" ||
       (value.code === "IO_FAILED" && value.phase === "tcp")
         ? t("terminal.errors.tcpConnectFailed")
-        : value.code === "AUTH_TIMEOUT" &&
-            value.phase === "authentication"
+        : value.code === "AUTH_TIMEOUT" && value.phase === "authentication"
           ? t("terminal.auth.timeout")
           : value.message;
     if (localized) {

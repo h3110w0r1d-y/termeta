@@ -280,7 +280,10 @@ async fn keyboard_interactive(
                         // 每次连接最多自动填入一次；重复提示或失败重试必须由用户输入。
                         vec![credentials.secret(&context.owner, id).await?]
                     } else {
-                        context.challenges.auth(name, instructions, prompts, None).await?
+                        context
+                            .challenges
+                            .auth(name, instructions, prompts, None)
+                            .await?
                     };
                     // russh 要求拥有字符串；短期副本不记录或持久化，OTP 仅用于本次响应。
                     response = network(

@@ -305,6 +305,7 @@ struct Translation {
     traditional_chinese: String,
     japanese: String,
     korean: String,
+    russian: String,
     aliases: Vec<String>,
 }
 
@@ -316,6 +317,7 @@ impl Translation {
             NativeMenuLocale::ZhTw => &self.traditional_chinese,
             NativeMenuLocale::JaJp => &self.japanese,
             NativeMenuLocale::KoKr => &self.korean,
+            NativeMenuLocale::RuRu => &self.russian,
         }
     }
 }
@@ -426,6 +428,7 @@ pub(super) fn install() -> tauri::Result<()> {
     let traditional_chinese = NativeMenuLocale::ZhTw.labels()?;
     let japanese = NativeMenuLocale::JaJp.labels()?;
     let korean = NativeMenuLocale::KoKr.labels()?;
+    let russian = NativeMenuLocale::RuRu.labels()?;
     // NSMenu 是有效的 AppKit 类，只读取框架按系统语言选出的固定标签作为识别别名。
     let bundle = unsafe { NSBundle::bundleForClass(NSMenu::class()) };
     let translations = RULES
@@ -440,6 +443,7 @@ pub(super) fn install() -> tauri::Result<()> {
                 .clone();
             let japanese = japanese.get(rule.key).ok_or_else(missing)?.clone();
             let korean = korean.get(rule.key).ok_or_else(missing)?.clone();
+            let russian = russian.get(rule.key).ok_or_else(missing)?.clone();
             let system = bundle
                 .localizedStringForKey_value_table(
                     &NSString::from_str(rule.system_key),
@@ -447,12 +451,14 @@ pub(super) fn install() -> tauri::Result<()> {
                     Some(&NSString::from_str(rule.table)),
                 )
                 .to_string();
+            // 切换语言后仍要能识别上一次写入的菜单标题。
             let aliases = [
                 &english,
                 &chinese,
                 &traditional_chinese,
                 &japanese,
                 &korean,
+                &russian,
                 &system,
             ]
             .into_iter()
@@ -465,6 +471,7 @@ pub(super) fn install() -> tauri::Result<()> {
                 traditional_chinese,
                 japanese,
                 korean,
+                russian,
                 aliases,
             })
         })

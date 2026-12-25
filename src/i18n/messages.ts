@@ -8,7 +8,7 @@ import ruRU from "./ru-RU";
 export type MessageKey = keyof typeof zhCN;
 type MessageSchema = Record<MessageKey, string>;
 
-// Chinese resources define the keys and interpolation contract for every locale.
+// 中文资源定义 key 和插值契约；各语言必须实现相同词条。
 export const messages = {
   "zh-CN": zhCN,
   "en-US": enUS satisfies MessageSchema,

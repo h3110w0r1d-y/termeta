@@ -18,4 +18,25 @@ import forwarding from "./forwarding";
 import themes from "./themes";
 import backup from "./backup";
 import nativeMenu from "./nativeMenu.json";
-export default { ...nativeMenu, ...common, ...vault, ...window, ...terminal, ...files, ...shortcuts, ...workbench, ...settings, ...json, ...hosts, ...knownHosts, ...workspaces, ...serial, ...credentials, ...sessionLogs, ...snippets, ...forwarding, ...themes, ...backup } as const;
+export default {
+  ...nativeMenu,
+  ...common,
+  ...vault,
+  ...window,
+  ...terminal,
+  ...files,
+  ...shortcuts,
+  ...workbench,
+  ...settings,
+  ...json,
+  ...hosts,
+  ...knownHosts,
+  ...workspaces,
+  ...serial,
+  ...credentials,
+  ...sessionLogs,
+  ...snippets,
+  ...forwarding,
+  ...themes,
+  ...backup,
+} as const;

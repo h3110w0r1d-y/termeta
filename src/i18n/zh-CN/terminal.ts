@@ -24,8 +24,10 @@ export default {
   "terminal.auth.passwordRetryHint": "上次密码未被接受，请重新输入。",
   "terminal.auth.passwordLabel": "密码",
   "terminal.auth.privateKeyPassphraseTitle": "私钥口令",
-  "terminal.auth.privateKeyPassphraseHint": "请输入所选私钥的解密口令；口令仅用于本次连接。",
-  "terminal.auth.privateKeyPassphraseRetryHint": "私钥解密未成功，请核对口令与文件格式。",
+  "terminal.auth.privateKeyPassphraseHint":
+    "请输入所选私钥的解密口令；口令仅用于本次连接。",
+  "terminal.auth.privateKeyPassphraseRetryHint":
+    "私钥解密未成功，请核对口令与文件格式。",
   "terminal.auth.privateKeyPassphraseLabel": "私钥口令",
   "terminal.auth.timeout": "身份认证等待超时。",
   "terminal.snapshot.truncated": "[全屏画面快照超过 1 MiB，已截断]",

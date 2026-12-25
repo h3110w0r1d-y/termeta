@@ -53,5 +53,5 @@ export default {
   "settings.languages.zhTW": "繁體中文",
   "settings.languages.jaJP": "日本語",
   "settings.languages.koKR": "한국어",
-  "settings.languages.ruRU": "俄語",
+  "settings.languages.ruRU": "Русский",
 } as const;
