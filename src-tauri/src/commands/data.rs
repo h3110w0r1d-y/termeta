@@ -1,5 +1,5 @@
 use crate::state::{AppState, owner, storage_error};
-use tauri::{Emitter, Manager, State, WebviewWindow};
+use tauri::{Manager, State, WebviewWindow};
 use terminal_core::{CredentialStore, Result, SessionError};
 use terminal_storage::{CredentialRecord, GroupDraft, HostDraft, HostGroup, HostProfile};
 

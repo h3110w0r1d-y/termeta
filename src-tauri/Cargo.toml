@@ -1,6 +1,6 @@
 [package]
 name = "termeta"
-version = "0.1.0"
+version = "0.1.2"
 description = "Modular desktop SSH client"
 edition = "2024"
 rust-version = "1.94"

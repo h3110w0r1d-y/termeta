@@ -1,4 +1,5 @@
 //! 上传与对拷共用的远端写入边界，不持有本地授权或原生确认界面。
+//! 创建文件和目录时省略权限属性，让 SFTP 服务端应用默认权限。
 use crate::{RemoteFile, SftpBrowser, protocol_error};
 use russh_sftp::{
     client::error::Error,
@@ -30,13 +31,7 @@ impl SftpBrowser {
             return Err(file_error("远端同名目标不是目录，不能合并或替换"));
         }
         self.raw
-            .mkdir(
-                path,
-                FileAttributes {
-                    permissions: Some(0o700),
-                    ..Default::default()
-                },
-            )
+            .mkdir(path, FileAttributes::empty())
             .await
             .map(|_| ())
             .map_err(protocol_error)
@@ -82,14 +77,7 @@ impl SftpBrowser {
         };
         let handle = self
             .raw
-            .open(
-                path,
-                flags,
-                FileAttributes {
-                    permissions: Some(0o600),
-                    ..Default::default()
-                },
-            )
+            .open(path, flags, FileAttributes::empty())
             .await
             .map_err(protocol_error)?
             .handle;

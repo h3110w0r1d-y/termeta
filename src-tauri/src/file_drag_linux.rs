@@ -18,6 +18,8 @@ use tokio::sync::{Notify, oneshot};
 type DragResult = Result<bool, String>;
 const EXPORT_TTL: Duration = Duration::from_secs(24 * 60 * 60);
 const MAX_EXPORTS: usize = 16;
+// gtk-rs 0.18 的 GDK 当前时间常量由 FFI 导出，事件时间字段为 u32。
+const GDK_CURRENT_TIME: u32 = gdk::ffi::GDK_CURRENT_TIME as u32;
 
 /// URI 接收端可能在 drag-end 后才读取，成功批次保留一天或至正常退出。
 /// 只清理本进程独占创建的精确目录，不扫描或删除其他进程的临时文件。
@@ -336,7 +338,7 @@ fn begin(window: &tauri::WebviewWindow, source: Rc<Source>) -> Result<(), String
             .downcast_mut::<gdk::EventMotion>()
             .ok_or("无法创建拖动事件")?;
         motion.as_mut().window = native.to_glib_full();
-        motion.as_mut().time = gdk::CURRENT_TIME;
+        motion.as_mut().time = GDK_CURRENT_TIME;
         motion.as_mut().x = f64::from(x);
         motion.as_mut().y = f64::from(y);
         motion.as_mut().state = buttons.bits();
@@ -486,7 +488,7 @@ async fn release_webview_mouse(window: &tauri::WebviewWindow) -> Result<(), Stri
                         let mut event = gdk::Event::new(gdk::EventType::ButtonRelease);
                         if let Some(button) = event.downcast_mut::<gdk::EventButton>() {
                             button.as_mut().window = native.to_glib_full();
-                            button.as_mut().time = gdk::CURRENT_TIME;
+                            button.as_mut().time = GDK_CURRENT_TIME;
                             button.as_mut().button = 1;
                             button.as_mut().x = f64::from(x);
                             button.as_mut().y = f64::from(y);

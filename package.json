@@ -1,7 +1,7 @@
 {
   "name": "Termeta",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.1.2",
   "type": "module",
   "scripts": {
     "format:vue": "prettier --write \"src/**/*.vue\"",
@@ -9,8 +9,8 @@
     "dev": "vite",
     "build": "vue-tsc --noEmit && vite build",
     "preview": "vite preview",
-    "tauri": "tauri",
-    "tauri:build": "node scripts/tauri-build.mjs",
+    "tauri": "node scripts/tauri-build.mjs",
+    "tauri:build": "node scripts/tauri-build.mjs build",
     "check:types": "vue-tsc --noEmit",
     "check:structure": "node scripts/check-structure.mjs",
     "check:i18n": "node scripts/check-i18n.mjs"
