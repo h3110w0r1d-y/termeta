@@ -19,6 +19,17 @@ export default {
   "terminal.titles.local": "本地终端",
   "terminal.snapshot.header": "\r\n[断开前全屏画面快照]\r\n",
   "terminal.auth.title": "SSH 身份认证",
+  "terminal.auth.passwordTitle": "SSH 密码",
+  "terminal.auth.passwordHint": "密码仅用于本次连接，不会自动保存。",
+  "terminal.auth.passwordRetryHint": "上次密码未被接受，请重新输入。",
+  "terminal.auth.passwordLabel": "密码",
+  "terminal.auth.privateKeyPassphraseTitle": "私钥口令",
+  "terminal.auth.privateKeyPassphraseHint":
+    "请输入所选私钥的解密口令；口令仅用于本次连接。",
+  "terminal.auth.privateKeyPassphraseRetryHint":
+    "私钥解密未成功，请核对口令与文件格式。",
+  "terminal.auth.privateKeyPassphraseLabel": "私钥口令",
+  "terminal.auth.timeout": "身份认证等待超时。",
   "terminal.snapshot.truncated": "[全屏画面快照超过 1 MiB，已截断]",
   "terminal.errors.unsentInput": "{error}；未发送的输入不会自动重试。",
   "terminal.actions.closeNamed": "关闭终端 {name}",

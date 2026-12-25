@@ -181,6 +181,11 @@ export interface AuthChallenge extends SessionEnvelope {
   name: string;
   instructions: string;
   prompts: { text: string; echo: boolean }[];
+  kind?:
+    | "password"
+    | "passwordRetry"
+    | "privateKeyPassphrase"
+    | "privateKeyPassphraseRetry";
   expiresAt: number;
 }
 export type SessionEvent = SessionEnvelope &

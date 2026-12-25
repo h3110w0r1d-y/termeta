@@ -13,6 +13,8 @@ pub enum NativeMenuLocale {
     JaJp,
     #[serde(rename = "ko-KR")]
     KoKr,
+    #[serde(rename = "ru-RU")]
+    RuRu,
 }
 
 #[cfg(target_os = "macos")]
@@ -25,6 +27,7 @@ impl NativeMenuLocale {
             Self::ZhTw => include_str!("../../src/i18n/zh-TW/nativeMenu.json"),
             Self::JaJp => include_str!("../../src/i18n/ja-JP/nativeMenu.json"),
             Self::KoKr => include_str!("../../src/i18n/ko-KR/nativeMenu.json"),
+            Self::RuRu => include_str!("../../src/i18n/ru-RU/nativeMenu.json"),
         };
         Ok(serde_json::from_str(source)?)
     }

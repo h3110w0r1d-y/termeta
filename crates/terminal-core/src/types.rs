@@ -233,6 +233,14 @@ pub struct HostEndpoint {
     pub canonical_host: String,
     pub port: u16,
 }
+#[derive(Clone, Copy, Debug, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub enum AuthChallengeKind {
+    Password,
+    PasswordRetry,
+    PrivateKeyPassphrase,
+    PrivateKeyPassphraseRetry,
+}
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct AuthPrompt {
     pub text: String,
@@ -279,6 +287,8 @@ pub enum EventPayload {
         name: String,
         instructions: String,
         prompts: Vec<AuthPrompt>,
+        #[serde(skip_serializing_if = "Option::is_none")]
+        kind: Option<AuthChallengeKind>,
         expires_at: u64,
     },
     #[serde(rename_all = "camelCase")]

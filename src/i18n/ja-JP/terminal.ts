@@ -19,6 +19,19 @@ export default {
   "terminal.titles.local": "ローカルターミナル",
   "terminal.snapshot.header": "\r\n[切断前の全画面スナップショット]\r\n",
   "terminal.auth.title": "SSH認証",
+  "terminal.auth.passwordTitle": "SSHパスワード",
+  "terminal.auth.passwordHint":
+    "パスワードはこの接続でのみ使用され、自動的には保存されません。",
+  "terminal.auth.passwordRetryHint":
+    "前回のパスワードが受け付けられませんでした。もう一度入力してください。",
+  "terminal.auth.passwordLabel": "パスワード",
+  "terminal.auth.privateKeyPassphraseTitle": "秘密鍵のパスフレーズ",
+  "terminal.auth.privateKeyPassphraseHint":
+    "選択した秘密鍵を復号するパスフレーズを入力してください。この接続でのみ使用されます。",
+  "terminal.auth.privateKeyPassphraseRetryHint":
+    "秘密鍵を復号できませんでした。パスフレーズとファイル形式を確認してください。",
+  "terminal.auth.privateKeyPassphraseLabel": "秘密鍵のパスフレーズ",
+  "terminal.auth.timeout": "認証がタイムアウトしました。",
   "terminal.snapshot.truncated":
     "[全画面スナップショットを1 MiBで切り詰めました]",
   "terminal.errors.unsentInput": "{error}；未送信の入力は自動再送されません。",

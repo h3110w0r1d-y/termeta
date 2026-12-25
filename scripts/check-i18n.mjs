@@ -71,7 +71,7 @@ async function readMessages(locale) {
   return messages;
 }
 
-const locales = ["zh-CN", "en-US", "zh-TW", "ja-JP", "ko-KR"];
+const locales = ["zh-CN", "en-US", "zh-TW", "ja-JP", "ko-KR", "ru-RU"];
 const dictionaries = new Map(
   await Promise.all(
     locales.map(async (locale) => [locale, await readMessages(locale)]),

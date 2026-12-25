@@ -19,6 +19,17 @@ export default {
   "terminal.titles.local": "本機終端",
   "terminal.snapshot.header": "\r\n[斷開前全屏畫面快照]\r\n",
   "terminal.auth.title": "SSH 身份認證",
+  "terminal.auth.passwordTitle": "SSH 密碼",
+  "terminal.auth.passwordHint": "密碼僅用於本次連線，不會自動儲存。",
+  "terminal.auth.passwordRetryHint": "上次密碼未獲接受，請重新輸入。",
+  "terminal.auth.passwordLabel": "密碼",
+  "terminal.auth.privateKeyPassphraseTitle": "私鑰口令",
+  "terminal.auth.privateKeyPassphraseHint":
+    "請輸入所選私鑰的解密口令；口令僅用於本次連線。",
+  "terminal.auth.privateKeyPassphraseRetryHint":
+    "私鑰解密未成功，請核對口令與檔案格式。",
+  "terminal.auth.privateKeyPassphraseLabel": "私鑰口令",
+  "terminal.auth.timeout": "身份驗證等待逾時。",
   "terminal.snapshot.truncated": "[全屏畫面快照超過 1 MiB，已截斷]",
   "terminal.errors.unsentInput": "{error}；未傳送的輸入不會自動重試。",
   "terminal.actions.closeNamed": "關閉終端 {name}",

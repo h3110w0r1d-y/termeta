@@ -3,6 +3,7 @@ import enUS from "./en-US";
 import zhTW from "./zh-TW";
 import jaJP from "./ja-JP";
 import koKR from "./ko-KR";
+import ruRU from "./ru-RU";
 
 export type MessageKey = keyof typeof zhCN;
 type MessageSchema = Record<MessageKey, string>;
@@ -14,6 +15,7 @@ export const messages = {
   "zh-TW": zhTW satisfies MessageSchema,
   "ja-JP": jaJP satisfies MessageSchema,
   "ko-KR": koKR satisfies MessageSchema,
+  "ru-RU": ruRU satisfies MessageSchema,
 };
 
 type ParameterNames<Text extends string> =

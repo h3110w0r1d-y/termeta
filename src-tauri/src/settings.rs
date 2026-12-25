@@ -66,9 +66,12 @@ pub fn validate(settings: &Value) -> Result<()> {
             settings["appearance"].as_str(),
             Some("system" | "dark" | "light")
         )
-        // 旧设置缺失时跟随系统；拒绝不受支持的语言及非字符串值。
+        // 旧设置缺失时跟随系统；显式语言须与前端选项一致，否则自动保存会拒绝整个补丁。
         || object.get("language").is_some_and(|value| {
-            !matches!(value.as_str(), Some("system" | "zh-CN" | "zh-TW" | "en-US" | "ja-JP" | "ko-KR"))
+            !matches!(
+                value.as_str(),
+                Some("system" | "zh-CN" | "zh-TW" | "en-US" | "ja-JP" | "ko-KR" | "ru-RU")
+            )
         })
         // 缺失或空串沿用库默认主题色；自定义值只接受不透明的六位 HEX。
         || object.get("primaryColor").is_some_and(|value| {

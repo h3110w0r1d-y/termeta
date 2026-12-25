@@ -176,6 +176,7 @@ const rules = computed<FormRules>(() => ({
                     { value: 'zh-TW', label: t('settings.languages.zhTW') },
                     { value: 'ja-JP', label: t('settings.languages.jaJP') },
                     { value: 'ko-KR', label: t('settings.languages.koKR') },
+                    { value: 'ru-RU', label: t('settings.languages.ruRU') },
                   ]"
                 />
               </NFormItem>

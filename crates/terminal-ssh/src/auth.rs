@@ -125,6 +125,11 @@ async fn authenticate_plan(
                                 text: "私钥口令".into(),
                                 echo: false,
                             }],
+                            Some(if attempt == 0 {
+                                AuthChallengeKind::PrivateKeyPassphrase
+                            } else {
+                                AuthChallengeKind::PrivateKeyPassphraseRetry
+                            }),
                         )
                         .await?;
                     key = decode(text.clone(), answers.into_iter().next()).await;
@@ -275,7 +280,10 @@ async fn keyboard_interactive(
                         // 每次连接最多自动填入一次；重复提示或失败重试必须由用户输入。
                         vec![credentials.secret(&context.owner, id).await?]
                     } else {
-                        context.challenges.auth(name, instructions, prompts).await?
+                        context
+                            .challenges
+                            .auth(name, instructions, prompts, None)
+                            .await?
                     };
                     // russh 要求拥有字符串；短期副本不记录或持久化，OTP 仅用于本次响应。
                     response = network(
@@ -318,6 +326,11 @@ async fn password_prompt(context: &DriverContext, attempt: usize) -> Result<Zero
                 text: "密码".into(),
                 echo: false,
             }],
+            Some(if attempt == 0 {
+                AuthChallengeKind::Password
+            } else {
+                AuthChallengeKind::PasswordRetry
+            }),
         )
         .await?;
     answers

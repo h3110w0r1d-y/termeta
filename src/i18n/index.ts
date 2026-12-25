@@ -5,11 +5,13 @@ import {
   enUS,
   jaJP,
   koKR,
+  ruRU,
   dateZhCN,
   dateZhTW,
   dateEnUS,
   dateJaJP,
   dateKoKR,
+  dateRuRU,
 } from "naive-ui";
 import { messages } from "./messages";
 import type { MessageKey, TranslationArguments } from "./messages";
@@ -24,6 +26,7 @@ const componentLocales = {
   "en-US": enUS,
   "ja-JP": jaJP,
   "ko-KR": koKR,
+  "ru-RU": ruRU,
 };
 const dateLocales = {
   "zh-CN": dateZhCN,
@@ -31,9 +34,10 @@ const dateLocales = {
   "en-US": dateEnUS,
   "ja-JP": dateJaJP,
   "ko-KR": dateKoKR,
+  "ru-RU": dateRuRU,
 };
 
-// 先判断显式字形，再判断地区；繁体地区与通用日/韩语言映射到支持的词典。
+// 中文先判断显式字形，再判断地区；其他受支持的语言按主语言子标签匹配。
 export function resolveSystemLocale(languages: readonly string[]): Locale {
   for (const language of languages) {
     const [base, ...subtags] = language.toLowerCase().split("-");
@@ -47,6 +51,7 @@ export function resolveSystemLocale(languages: readonly string[]): Locale {
     if (base === "en") return "en-US";
     if (base === "ja") return "ja-JP";
     if (base === "ko") return "ko-KR";
+    if (base === "ru") return "ru-RU";
   }
   return "en-US";
 }
